@@ -1,33 +1,33 @@
-**Potato Disease Classification using Machine Learning**
-Dataset link= https://www.kaggle.com/datasets/rizwan123456789/potato-disease-leaf-datasetpld
-**Project Overview:**
+# Potato Disease Classification
 
-In this project, a machine learning model was developed to classify whether a potato plant is suffering from early blight or late blight by analyzing images of its leaves. Early blight is caused by Alternaria solani, while late blight is caused by Phytophthora infestans, both of which can lead to significant yield losses in potato crops.
+A convolutional neural network (CNN) that classifies potato leaf images into three classes: early blight, late blight and healthy. Early blight is caused by Alternaria solani and late blight by Phytophthora infestans; both can cause significant yield losses.
 
-**Data Preprocessing:**
+Dataset (as originally linked): https://www.kaggle.com/datasets/rizwan123456789/potato-disease-leaf-datasetpld
 
-The dataset containing images of potato leaves affected by early blight and late blight was preprocessed to prepare it for training. Preprocessing steps included resizing images to a standard size, normalization, and possibly data augmentation to increase the robustness of the model.
+## Data
+- PlantVillage potato images: 2,152 images, 3 classes (Potato___Early_blight, Potato___Late_blight, Potato___healthy)
+- Images resized to 256 x 256 and rescaled to [0, 1]
+- Split: 80% training, 10% validation, 10% test
 
-**Model Architecture:**
+## Model
+- Sequential CNN in TensorFlow / Keras: six Conv2D (3x3, ReLU) + MaxPooling blocks, a Flatten layer, a 64-unit Dense layer and a 3-unit softmax output
+- Data augmentation: random horizontal/vertical flip and random rotation (0.2)
+- Optimiser: Adam; loss: sparse categorical cross-entropy; 50 epochs, batch size 32
+- Trained in Google Colab
 
-A Convolutional Neural Network (CNN) architecture was utilized for image analysis and classification. CNNs are well-suited for image classification tasks due to their ability to learn spatial hierarchies of features directly from pixel data.
+## Results
+- Final epoch: about 98.96% training accuracy and 98.44% validation accuracy
+- Held-out test split: 96.48% accuracy (loss 0.138)
+- Precision, recall and F1-score were not computed in the notebook
 
-**Key Concepts Utilized:**
+## Limitations
+- Small dataset from a single source; the test split comes from the same dataset, so performance on field photographs is unknown
+- No pre-trained models or transfer learning were used
 
-1. **Max Pooling:** Max pooling layers were employed to downsample the feature maps, reducing computational complexity and controlling overfitting.
+## Future work
+- Evaluate on field-condition images (for example the PlantDoc dataset) and report per-class precision, recall and F1-score
+- Try transfer learning and synthetic-data augmentation
+- Deploy the model as a web or mobile app
 
-2. **Data Augmentation:** Data augmentation techniques such as rotation, flipping, and zooming were applied to artificially increase the diversity of the training dataset, improving the model's generalization ability.
-
-3. **Optimizers:** Various optimizers were experimented with to efficiently update the model's parameters during training, aiming to minimize the classification error. Common optimizers include Adam, RMSprop, and SGD.
-
-**Model Evaluation:**
-
-The model achieved an impressive accuracy of 98% on the test dataset, indicating its effectiveness in distinguishing between early blight and late blight in potato leaves. Evaluation metrics such as accuracy, precision, recall, and F1-score may have been used to assess the model's performance comprehensively.
-
-**Future Work:**
-
-Future work could involve deploying the model in a real-world setting, such as a mobile application or a web service, to assist farmers in identifying and managing potato blight diseases effectively. Additionally, fine-tuning the model with larger datasets or exploring transfer learning from pre-trained models could further improve its performance and generalization ability.
-
-**Conclusion:**
-
-This project demonstrates the potential of machine learning, specifically CNNs, in diagnosing plant diseases based on image analysis. By accurately identifying early and late blight in potato leaves, the model can contribute to early intervention and better crop management practices, ultimately improving agricultural productivity and sustainability.
+## Files
+- `Potato Disease Classification.ipynb`: full training and evaluation notebook
